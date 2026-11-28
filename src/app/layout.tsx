@@ -37,7 +37,7 @@ const coupleNames = `${weddingConfig.couple.groom.name} & ${weddingConfig.couple
 const coupleImageUrl = new URL(socialPreview.src, siteUrl).toString();
 const invitationTitle = `${coupleNames} | Wedding Invitation`;
 const invitationDescription =
-  "Celebrate the wedding of Ram Charan and Shamili. Muhurtham: 13 November 2026 at 4:04 AM. Venue: CMR Function Hall, Venkojipalem, Visakhapatnam.";
+  "Celebrate the wedding of Ram Charan and Shamili. Muhurtham: 13 December 2026 at 4:04 AM. Venue: CMR Function Hall, Venkojipalem, Visakhapatnam.";
 const invitationImageAlt = `${coupleNames} wedding invitation thumbnail`;
 
 export const metadata: Metadata = {
