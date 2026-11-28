@@ -424,7 +424,7 @@ export const CountdownSection: React.FC = () => {
         {/* Muhurtham Time Note */}
         <div className="mt-10 inline-flex items-center space-x-2 px-5 py-2 rounded-full bg-[#FFF8E9]/10 border border-[#C9A45C]/50 text-xs sm:text-sm text-[#E3C98A]">
           <span className="font-serif-royal font-medium">
-            Sumuhurtham: {weddingConfig.weddingDateTime.muhurthamTime} ({weddingConfig.weddingDateTime.timezone})
+            Sumuhurtham: {weddingConfig.weddingDateTime.muhurthamTime} (Thula lagnam)
           </span>
         </div>
       </div>

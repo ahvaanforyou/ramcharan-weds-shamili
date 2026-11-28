@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import Image from "next/image";
+import logo from "@/app/logo.png";
 import { weddingConfig } from "@/data/wedding-data";
 import { Menu, X } from "lucide-react";
 import { ToranHeader } from "../traditional/ToranHeader";
@@ -73,9 +75,14 @@ export const Navbar: React.FC = () => {
           onClick={() => scrollToSection("hero")}
           className="flex shrink-0 items-center space-x-2 text-left cursor-pointer group"
         >
-          <div className="w-8 h-8 rounded-full border border-[#C9A45C] bg-[#6D1429] text-[#E3C98A] flex items-center justify-center font-serif-royal font-bold text-xs shadow-sm">
-            R&M
-          </div>
+          <Image
+            src={logo}
+            alt=""
+            width={32}
+            height={32}
+            aria-hidden="true"
+            className="h-8 w-8 shrink-0"
+          />
           <div>
             <span className="font-serif-royal text-sm sm:text-base font-bold text-[#6D1429] tracking-wider block">
               {weddingConfig.couple.groom.name} & {weddingConfig.couple.bride.name}

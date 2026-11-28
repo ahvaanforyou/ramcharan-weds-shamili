@@ -144,7 +144,6 @@ export const PhotoGallery: React.FC = () => {
                 fill
                 sizes="(max-width: 640px) 72vw, (max-width: 1024px) 55vw, 40vw"
                 className={`object-cover ${previousIndex === 1 ? "object-[center_70%]" : "object-center"}`}
-                unoptimized
               />
             </motion.div>
             <motion.div
@@ -162,7 +161,6 @@ export const PhotoGallery: React.FC = () => {
                 fill
                 sizes="(max-width: 640px) 72vw, (max-width: 1024px) 55vw, 40vw"
                 className={`object-cover ${nextIndex === 1 ? "object-[center_70%]" : "object-center"}`}
-                unoptimized
               />
             </motion.div>
 
@@ -193,7 +191,6 @@ export const PhotoGallery: React.FC = () => {
                   sizes="(max-width: 640px) 72vw, (max-width: 1024px) 55vw, 440px"
                   className={`object-cover ${activeIndex === 1 ? "object-[center_70%]" : "object-center"}`}
                   priority
-                  unoptimized
                 />
               </motion.button>
             </AnimatePresence>
@@ -296,7 +293,6 @@ export const PhotoGallery: React.FC = () => {
                     sizes="100vw"
                     className={`object-contain ${activeIndex === 1 ? "object-[center_70%]" : "object-center"}`}
                     priority
-                    unoptimized
                   />
                 </div>
                 <div className="mt-4 max-w-xl rounded-full border border-[#C9A45C] bg-[#6D1429]/90 px-6 py-3 text-center shadow-lg">

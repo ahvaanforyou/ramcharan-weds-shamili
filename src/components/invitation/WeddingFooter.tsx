@@ -10,6 +10,8 @@ import { ArrowUp, Heart } from "lucide-react";
 
 export const WeddingFooter: React.FC = () => {
   const { couple, weddingDateTime, shlokas } = weddingConfig;
+  const [groomFather, groomMother] = couple.groom.parents.split(" and ");
+  const [brideFather, brideMother] = couple.bride.parents.split(" and ");
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -32,6 +34,68 @@ export const WeddingFooter: React.FC = () => {
             {shlokas.blessingTelugu}
           </p>
         )}
+
+        <div className="mt-7 mb-5 grid w-full grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+          <article className="rounded-2xl border border-[#C9A45C]/60 bg-[#FFFDF8] p-3 shadow-sm sm:p-4">
+            <h3 className="mb-3 font-serif-royal text-sm font-bold uppercase tracking-[0.16em] text-[#8B1E2D] sm:text-base">
+              Groom&apos;s Family
+            </h3>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#C9A45C]/50 bg-[#F5EBD8]/50">
+              <Image
+                src="/images/groom-parents.jpeg"
+                alt="Groom's family photograph"
+                fill
+                sizes="(max-width: 640px) 100vw, 50vw"
+                unoptimized
+                className="object-contain p-1"
+              />
+            </div>
+            <div className="mt-3 space-y-2 text-center">
+              <div>
+                <p className="font-serif-royal text-xs font-semibold uppercase tracking-widest text-[#9A7730]">Father</p>
+                <p className="font-serif-elegant text-sm leading-relaxed text-[#4A0B1A]">{groomFather}</p>
+              </div>
+              <div>
+                <p className="font-serif-royal text-xs font-semibold uppercase tracking-widest text-[#9A7730]">Mother</p>
+                <p className="font-serif-elegant text-sm leading-relaxed text-[#4A0B1A]">{groomMother}</p>
+              </div>
+              <div className="border-t border-[#C9A45C]/40 pt-2">
+                <p className="font-serif-royal text-xs font-semibold uppercase tracking-widest text-[#9A7730]">Groom</p>
+                <p className="font-serif-royal text-xl font-extrabold tracking-wide text-[#6D1429] sm:text-2xl">{couple.groom.name.toUpperCase()}</p>
+              </div>
+            </div>
+          </article>
+
+          <article className="rounded-2xl border border-[#C9A45C]/60 bg-[#FFFDF8] p-3 shadow-sm sm:p-4">
+            <h3 className="mb-3 font-serif-royal text-sm font-bold uppercase tracking-[0.16em] text-[#8B1E2D] sm:text-base">
+              Bride&apos;s Family
+            </h3>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#C9A45C]/50 bg-[#F5EBD8]/50">
+              <Image
+                src="/images/bride-parents.jpeg"
+                alt="Bride's family photograph"
+                fill
+                sizes="(max-width: 640px) 100vw, 50vw"
+                unoptimized
+                className="object-contain p-1"
+              />
+            </div>
+            <div className="mt-3 space-y-2 text-center">
+              <div>
+                <p className="font-serif-royal text-xs font-semibold uppercase tracking-widest text-[#9A7730]">Father</p>
+                <p className="font-serif-elegant text-sm leading-relaxed text-[#4A0B1A]">{brideFather}</p>
+              </div>
+              <div>
+                <p className="font-serif-royal text-xs font-semibold uppercase tracking-widest text-[#9A7730]">Mother</p>
+                <p className="font-serif-elegant text-sm leading-relaxed text-[#4A0B1A]">{brideMother}</p>
+              </div>
+              <div className="border-t border-[#C9A45C]/40 pt-2">
+                <p className="font-serif-royal text-xs font-semibold uppercase tracking-widest text-[#9A7730]">Bride</p>
+                <p className="font-serif-royal text-xl font-extrabold tracking-wide text-[#6D1429] sm:text-2xl">{couple.bride.name.toUpperCase()}</p>
+              </div>
+            </div>
+          </article>
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 12 }}

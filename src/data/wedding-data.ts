@@ -1,7 +1,15 @@
 import type { StaticImageData } from "next/image";
 import bridePortrait from "../../public/images/bride.jpeg";
-import couplePortrait from "../../public/images/gallery-1.jpeg";
-import secondCouplePortrait from "../../public/images/gallery-2.jpeg";
+import galleryPhoto1 from "../../public/images/gallery-1.jpeg";
+import galleryPhoto2 from "../../public/images/gallery-2.jpeg";
+import galleryPhoto3 from "../../public/images/gallery-3.jpeg";
+import galleryPhoto4 from "../../public/images/gallery-4.jpeg";
+import galleryPhoto5 from "../../public/images/gallery-5.jpeg";
+import galleryPhoto6 from "../../public/images/gallery-6.jpeg";
+import galleryPhoto7 from "../../public/images/gallery-7.jpeg";
+import galleryPhoto8 from "../../public/images/gallery-8.jpeg";
+import galleryPhoto9 from "../../public/images/gallery-9.jpeg";
+import galleryPhoto10 from "../../public/images/gallery-10.jpeg";
 import ganeshaEmblem from "../../public/images/ganesha-emblem.png";
 import groomPortrait from "../../public/images/groom.jpeg";
 
@@ -96,7 +104,7 @@ export interface WeddingConfig {
 
 export const weddingConfig: WeddingConfig = {
   images: {
-    couple: couplePortrait,
+    couple: galleryPhoto1,
     ganeshaEmblem,
   },
   couple: {
@@ -133,15 +141,26 @@ export const weddingConfig: WeddingConfig = {
   },
   events: [
     {
-      id: "event-dinner",
-      title: "Dinner",
-      teluguTitle: "విందు",
-      date: "12 December 2026",
-      time: "7:00 PM",
+      id: "event-haldi",
+      title: "Haldi",
+      teluguTitle: "పసుపు వేడుక",
+      date: "12 November 2026",
+      time: "11:00 AM",
       venue: "CMR Function Hall",
       address: "Venkojipalem, Visakhapatnam, Andhra Pradesh",
       googleMapsUrl: "https://share.google/hqMh944DY5CgXatfD",
       icon: "kalash",
+    },
+    {
+      id: "event-reception",
+      title: "Reception",
+      teluguTitle: "రిసెప్షన్",
+      date: "12 November 2026",
+      time: "7:00 PM",
+      venue: "CMR Function Hall",
+      address: "Venkojipalem, Visakhapatnam, Andhra Pradesh",
+      googleMapsUrl: "https://share.google/hqMh944DY5CgXatfD",
+      icon: "reception",
     },
     {
       id: "event-muhurtham",
@@ -171,15 +190,71 @@ export const weddingConfig: WeddingConfig = {
   gallery: [
     {
       id: "photo-1",
-      src: couplePortrait,
+      src: galleryPhoto1,
       caption: "Ram Charan and Shamili – Wedding Photograph 1.",
       category: "traditional",
       aspect: "portrait",
     },
     {
       id: "photo-2",
-      src: secondCouplePortrait,
+      src: galleryPhoto2,
       caption: "Ram Charan and Shamili – Wedding Photograph 2.",
+      category: "traditional",
+      aspect: "portrait",
+    },
+    {
+      id: "photo-3",
+      src: galleryPhoto3,
+      caption: "Ram Charan and Shamili - Wedding Photograph 3.",
+      category: "traditional",
+      aspect: "portrait",
+    },
+    {
+      id: "photo-4",
+      src: galleryPhoto4,
+      caption: "Ram Charan and Shamili - Wedding Photograph 4.",
+      category: "traditional",
+      aspect: "portrait",
+    },
+    {
+      id: "photo-5",
+      src: galleryPhoto5,
+      caption: "Ram Charan and Shamili - Wedding Photograph 5.",
+      category: "traditional",
+      aspect: "portrait",
+    },
+    {
+      id: "photo-6",
+      src: galleryPhoto6,
+      caption: "Ram Charan and Shamili - Wedding Photograph 6.",
+      category: "traditional",
+      aspect: "portrait",
+    },
+    {
+      id: "photo-7",
+      src: galleryPhoto7,
+      caption: "Ram Charan and Shamili - Wedding Photograph 7.",
+      category: "traditional",
+      aspect: "portrait",
+    },
+    {
+      id: "photo-8",
+      src: galleryPhoto8,
+      caption: "Ram Charan and Shamili - Wedding Photograph 8.",
+      category: "traditional",
+      aspect: "portrait",
+    },
+    {
+      id: "photo-9",
+      src: galleryPhoto9,
+      caption: "Ram Charan and Shamili - Wedding Photograph 9.",
+      category: "traditional",
+      aspect: "portrait",
+    },
+    {
+      id: "photo-10",
+      src: galleryPhoto10,
+      caption: "Ram Charan and Shamili - Wedding Photograph 10.",
       category: "traditional",
       aspect: "portrait",
     },

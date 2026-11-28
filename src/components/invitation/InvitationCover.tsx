@@ -168,10 +168,10 @@ export const InvitationCover: React.FC<InvitationCoverProps> = ({
               {/* Wedding Date & Muhurtham Highlights */}
               <div className="mt-2 mb-1 p-2 sm:p-2.5 rounded-lg bg-[#3B0713]/60 border border-[#C9A45C]/40 max-w-sm w-full">
                 <p className="font-serif-royal text-sm sm:text-base text-[#FFF8E9] font-medium tracking-wide">
-                  {weddingConfig.weddingDateTime.dateFormatted}
+                  12 December 2026, 4:04 AM
                 </p>
                 <p className="font-telugu text-xs sm:text-sm text-[#E3C98A] mt-0.5">
-                  {weddingConfig.weddingDateTime.muhurthamTelugu}
+                  తెల్లవారితే ఆదివారం
                 </p>
               </div>
               <p>

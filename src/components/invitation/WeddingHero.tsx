@@ -110,13 +110,13 @@ export const WeddingHero: React.FC = () => {
             >
               <div className="flex items-center space-x-2 text-[#E3C98A] font-serif-royal text-sm sm:text-base font-semibold tracking-wider">
                 <Calendar className="w-4 h-4" />
-                <span>{weddingConfig.weddingDateTime.dateFormatted}</span>
+                <span>12 December 2026</span>
               </div>
 
               <div className="flex items-center space-x-2 text-[#FFF8E9] text-xs sm:text-sm">
                 <Clock className="w-4 h-4 text-[#E3C98A]" />
                 <span className="font-medium">
-                  {weddingConfig.weddingDateTime.muhurthamTime} ({weddingConfig.weddingDateTime.muhurthamTelugu})
+                  4:04 AM (తెల్లవారితే ఆదివారం)
                 </span>
               </div>
 
