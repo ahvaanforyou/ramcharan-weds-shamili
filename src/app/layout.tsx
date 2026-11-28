@@ -35,13 +35,14 @@ const plusJakarta = localFont({
 const siteUrl = new URL("https://vardhan-weds-meera.vercel.app");
 const coupleNames = `${weddingConfig.couple.groom.name} & ${weddingConfig.couple.bride.name}`;
 const coupleImageUrl = new URL(socialPreview.src, siteUrl).toString();
-const invitationTitle = `${coupleNames} | Telugu Wedding Invitation`;
-const invitationDescription = weddingConfig.socialPreviewMessage;
+const invitationTitle = `${coupleNames} | Wedding Invitation`;
+const invitationDescription =
+  "Celebrate the wedding of Ram Charan and Shamili. Muhurtham: 13 November 2026 at 4:04 AM. Venue: CMR Function Hall, Venkojipalem, Visakhapatnam.";
 const invitationImageAlt = `${coupleNames} wedding invitation thumbnail`;
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: `${coupleNames} — Telugu Wedding Invitation | కల్యాణ వైభోగమే`,
+  title: invitationTitle,
   description: invitationDescription,
   openGraph: {
     title: invitationTitle,

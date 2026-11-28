@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
+import { motion } from "framer-motion";
 import { weddingConfig } from "@/data/wedding-data";
 import { FloralDivider } from "../traditional/OrnamentalBorders";
 import { KalashIcon } from "../traditional/KalashIcon";
@@ -30,6 +32,23 @@ export const WeddingFooter: React.FC = () => {
             {shlokas.blessingTelugu}
           </p>
         )}
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          className="my-5 flex justify-center"
+        >
+          <Image
+            src="/images/couple-namaste.png"
+            alt="Bride and groom greeting with folded hands"
+            width={1325}
+            height={1920}
+            sizes="(max-width: 640px) 160px, 192px"
+            className="h-auto w-40 sm:w-48 object-contain"
+          />
+        </motion.div>
 
         {/* Thank You Note */}
         <p className="font-serif-elegant italic text-xl sm:text-2xl text-[#6D1429] my-4 leading-relaxed">
