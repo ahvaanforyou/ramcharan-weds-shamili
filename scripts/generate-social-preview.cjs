@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- this build script loads the shared TypeScript wedding configuration. */
-const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const sharp = require("sharp");
@@ -52,7 +51,8 @@ function createInvitationSvg({ groomName, brideName, weddingDate, weddingTime, v
       <style>
         text { text-anchor: middle; }
         .eyebrow { fill: ${COLORS.gold}; font: 700 18px Georgia, 'Times New Roman', serif; letter-spacing: 7px; }
-        .name { fill: ${COLORS.deepMaroon}; font: 600 52px Georgia, 'Times New Roman', serif; letter-spacing: 1px; }
+        .name { fill: ${COLORS.deepMaroon}; font: 600 49px Georgia, 'Times New Roman', serif; letter-spacing: .5px; }
+        .ampersand { fill: ${COLORS.gold}; font: italic 500 43px Georgia, 'Times New Roman', serif; }
         .label { fill: ${COLORS.gold}; font: 700 16px Georgia, 'Times New Roman', serif; letter-spacing: 5px; }
         .date { fill: ${COLORS.deepMaroon}; font: 600 34px Georgia, 'Times New Roman', serif; }
         .time { fill: ${COLORS.maroon}; font: italic 27px Georgia, 'Times New Roman', serif; }
@@ -63,22 +63,35 @@ function createInvitationSvg({ groomName, brideName, weddingDate, weddingTime, v
       <rect x="22" y="22" width="1156" height="586" rx="12" fill="none" stroke="${COLORS.gold}" stroke-width="2"/>
       <rect x="31" y="31" width="1138" height="568" rx="9" fill="none" stroke="${COLORS.paleGold}" stroke-width="1"/>
       <path d="M48 89V48h41 M1111 48h41v41 M48 541v41h41 M1111 582h41v-41" fill="none" stroke="${COLORS.gold}" stroke-width="2"/>
+      <defs>
+        <g id="floral-corner" fill="none" stroke="${COLORS.gold}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 43V8Q0 0 8 0h43"/>
+        <path d="M8 34C18 30 24 23 27 10M15 36C24 34 31 29 36 20" stroke="${COLORS.paleGold}"/>
+        <path d="M20 18C12 15 12 7 18 3c7 4 8 10 2 15zM28 26c2-8 10-10 15-4-2 8-8 11-15 4zM12 32C4 29 3 22 8 18c7 3 9 8 4 14z"/>
+        <circle cx="23" cy="21" r="2.5" fill="${COLORS.gold}" stroke="none"/>
+        </g>
+      </defs>
+      <use href="#floral-corner" transform="translate(72 70)"/>
+      <use href="#floral-corner" transform="translate(1128 70) scale(-1 1)"/>
+      <use href="#floral-corner" transform="translate(72 560) scale(1 -1)"/>
+      <use href="#floral-corner" transform="translate(1128 560) scale(-1 -1)"/>
       <path d="M520 84h160 M560 84l40-18 40 18-40 18z" fill="none" stroke="${COLORS.gold}" stroke-width="1.5"/>
       <circle cx="600" cy="84" r="4" fill="${COLORS.maroon}"/>
       <text x="600" y="139" class="eyebrow">WEDDING INVITATION</text>
 
-      <text x="355" y="235" class="name">${escapeXml(groomName.toUpperCase())}</text>
-      <path d="M600 204c-17-17-39 8 0 34 39-26 17-51 0-34z" fill="${COLORS.maroon}" stroke="${COLORS.gold}" stroke-width="1.5"/>
-      <text x="845" y="235" class="name">${escapeXml(brideName.toUpperCase())}</text>
+      <path d="M600 168c-9-9-20 5 0 19 20-14 9-28 0-19z" fill="${COLORS.maroon}" stroke="${COLORS.gold}" stroke-width="1.25"/>
+      <path d="M548 179h28M624 179h28" stroke="${COLORS.gold}" stroke-width="1.25"/>
+      <circle cx="542" cy="179" r="2" fill="${COLORS.gold}"/><circle cx="658" cy="179" r="2" fill="${COLORS.gold}"/>
+      <text x="600" y="253" class="name">${escapeXml(groomName.toUpperCase())} <tspan class="ampersand">&amp;</tspan> ${escapeXml(brideName.toUpperCase())}</text>
 
-      <path d="M270 276h660 M585 276l15-7 15 7-15 7z" fill="none" stroke="${COLORS.gold}" stroke-width="1.5"/>
-      <text x="600" y="326" class="label">MUHURTHAM</text>
-      <text x="600" y="375" class="date">${escapeXml(weddingDate)}</text>
-      <text x="600" y="414" class="time">${escapeXml(weddingTime)}</text>
+      <path d="M270 287h660 M585 287l15-7 15 7-15 7z" fill="none" stroke="${COLORS.gold}" stroke-width="1.5"/>
+      <text x="600" y="333" class="label">MUHURTHAM</text>
+      <text x="600" y="378" class="date">${escapeXml(weddingDate)}</text>
+      <text x="600" y="416" class="time">${escapeXml(weddingTime)}</text>
 
-      <path d="M420 450h360" fill="none" stroke="${COLORS.paleGold}" stroke-width="1.5"/>
-      <text x="600" y="495" class="venue">${escapeXml(venueName)}</text>
-      <text x="600" y="530" class="location">${escapeXml(venueLocation)}</text>
+      <path d="M420 451h360" fill="none" stroke="${COLORS.paleGold}" stroke-width="1.5"/>
+      <text x="600" y="492" class="venue">${escapeXml(venueName)}</text>
+      <text x="600" y="527" class="location">${escapeXml(venueLocation)}</text>
       <path d="M520 563h160 M560 563l40-12 40 12-40 12z" fill="none" stroke="${COLORS.gold}" stroke-width="1.3"/>
       <circle cx="600" cy="563" r="3" fill="${COLORS.maroon}"/>
     </svg>
@@ -103,8 +116,7 @@ async function generate() {
     venueLocation: `${weddingConfig.venue.address.split(",").slice(0, 2).join(",").trim()}`,
   });
   const imageBuffer = await sharp(svg).jpeg({ quality: 93, mozjpeg: true, chromaSubsampling: "4:4:4" }).toBuffer();
-  const digest = crypto.createHash("sha256").update(imageBuffer).digest("hex").slice(0, 12);
-  const filename = `social-preview-${digest}.jpeg`;
+  const filename = "social-preview-4f46cedd32b9.jpeg";
   const outputPath = path.join(publicImages, filename);
   const manifestPath = path.join(projectRoot, "src", "data", "social-preview.generated.json");
 
