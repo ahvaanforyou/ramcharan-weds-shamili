@@ -109,6 +109,8 @@ export const WeddingFooter: React.FC = () => {
             alt="Bride and groom greeting with folded hands"
             width={1325}
             height={1920}
+            loading="eager"
+            unoptimized
             sizes="(max-width: 640px) 160px, 192px"
             className="h-auto w-40 sm:w-48 object-contain"
           />
