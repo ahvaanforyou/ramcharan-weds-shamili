@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import "./globals.css";
 
 const cinzel = localFont({
@@ -34,7 +37,12 @@ const siteUrl = new URL("https://ramcharan-weds-shamili.vercel.app");
 const invitationTitle = "Wedding Celebration Invitation";
 const invitationDescription =
   "A beautiful invitation celebrating the wedding. Join us for the special occasion!";
-const socialImageUrl = new URL("/images/og-image.png", siteUrl).toString();
+const socialImagePath = path.join(process.cwd(), "public", "images", "og-image.png");
+const socialImageVersion = createHash("sha256")
+  .update(readFileSync(socialImagePath))
+  .digest("hex")
+  .slice(0, 12);
+const socialImageUrl = new URL(`/images/og-image.png?v=${socialImageVersion}`, siteUrl).toString();
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
