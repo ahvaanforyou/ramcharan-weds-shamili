@@ -42,7 +42,7 @@ const socialImageVersion = createHash("sha256")
   .update(readFileSync(socialImagePath))
   .digest("hex")
   .slice(0, 12);
-const socialImageUrl = new URL(`/images/og-image.png?v=${socialImageVersion}`, siteUrl).toString();
+const socialImageUrl = new URL(`/images/og-image.png`, siteUrl).toString();
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
