@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/images/bride-parents.jpeg", headers: revalidateOnRequest },
       { source: "/images/groom-parents.jpeg", headers: revalidateOnRequest },
+      { source: "/images/og-image.png", headers: revalidateOnRequest },
     ];
   },
   images: {

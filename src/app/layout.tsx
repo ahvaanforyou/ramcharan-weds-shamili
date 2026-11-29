@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { weddingConfig } from "@/data/wedding-data";
-import socialPreview from "@/data/social-preview.generated.json";
 import "./globals.css";
 
 const cinzel = localFont({
@@ -32,28 +30,27 @@ const plusJakarta = localFont({
   display: "swap",
 });
 
-const siteUrl = new URL("https://vardhan-weds-meera.vercel.app");
-const coupleNames = `${weddingConfig.couple.groom.name} & ${weddingConfig.couple.bride.name}`;
-const coupleImageUrl = new URL(socialPreview.src, siteUrl).toString();
-const invitationTitle = `${coupleNames} | Wedding Invitation`;
+const siteUrl = new URL("https://ramcharan-weds-shamili.vercel.app");
+const invitationTitle = "Wedding Celebration Invitation";
 const invitationDescription =
-  "Celebrate the wedding of Ram Charan and Shamili. Muhurtham: 13 December 2026 at 4:04 AM. Venue: CMR Function Hall, Venkojipalem, Visakhapatnam.";
-const invitationImageAlt = `${coupleNames} wedding invitation thumbnail`;
+  "A beautiful invitation celebrating the wedding. Join us for the special occasion!";
+const socialImageUrl = new URL("/images/og-image.png", siteUrl).toString();
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: invitationTitle,
   description: invitationDescription,
+  alternates: { canonical: siteUrl },
   openGraph: {
     title: invitationTitle,
     description: invitationDescription,
     url: siteUrl.toString(),
     images: [
       {
-        url: coupleImageUrl,
-        width: socialPreview.width,
-        height: socialPreview.height,
-        alt: invitationImageAlt,
+        url: socialImageUrl,
+        width: 1200,
+        height: 630,
+        alt: "Wedding invitation featuring the bride and groom.",
       },
     ],
     type: "website",
@@ -61,8 +58,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: invitationTitle,
-    description: invitationDescription,
-    images: [{ url: coupleImageUrl, alt: invitationImageAlt }],
+    description: "Join us in celebrating this special wedding occasion.",
+    images: [socialImageUrl],
   },
 };
 

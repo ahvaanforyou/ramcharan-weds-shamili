@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/generate-social-preview.cjs",
+    "predev": "node scripts/generate-og-image.cjs",
     "dev": "next dev --webpack",
-    "prebuild": "node scripts/generate-social-preview.cjs",
+    "prebuild": "node scripts/generate-og-image.cjs",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint"
