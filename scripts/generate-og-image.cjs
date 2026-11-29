@@ -6,9 +6,7 @@ const ts = require("typescript");
 
 const projectRoot = path.resolve(__dirname, "..");
 const publicImages = path.join(projectRoot, "public", "images");
-const teluguFontData = fs
-  .readFileSync(path.join(projectRoot, "src", "app", "fonts", "NotoSerifTelugu-Variable.ttf"))
-  .toString("base64");
+const muhurthamLineImage = path.join(__dirname, "assets", "og-muhurtham-line.png");
 const WIDTH = 1200;
 const HEIGHT = 630;
 const PHOTO_WIDTH = 166;
@@ -79,11 +77,10 @@ function separator(y, halfWidth = 246) {
   `;
 }
 
-function createInvitationSvg({ groomName, brideName, weddingDate, weddingTime, venueName, venueAddress }) {
+function createInvitationSvg({ groomName, brideName, weddingDate, venueName, venueAddress }) {
   return Buffer.from(`
     <svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
       <style>
-        @font-face { font-family: 'NotoSerifTelugu'; src: url(data:font/ttf;base64,${teluguFontData}) format('truetype'); }
         text { text-anchor: middle; }
         .eyebrow { fill: ${COLORS.paleGold}; font: 600 12px Georgia, 'Times New Roman', serif; letter-spacing: 3.5px; }
         .title { fill: ${COLORS.paleGold}; font: 700 19px Georgia, 'Times New Roman', serif; letter-spacing: 1.5px; }
@@ -91,7 +88,6 @@ function createInvitationSvg({ groomName, brideName, weddingDate, weddingTime, v
         .weds { fill: ${COLORS.paleGold}; font: italic 500 21px Georgia, 'Times New Roman', serif; }
         .event { fill: ${COLORS.paleGold}; font: 700 13px Georgia, 'Times New Roman', serif; letter-spacing: 3px; }
         .date { fill: ${COLORS.ivory}; font: 700 21px Georgia, 'Times New Roman', serif; }
-        .time { fill: ${COLORS.paleGold}; font: 500 14px 'NotoSerifTelugu', Georgia, 'Times New Roman', serif; }
         .venue { fill: ${COLORS.paleGold}; font: 700 16px Georgia, 'Times New Roman', serif; letter-spacing: .6px; }
         .address { fill: ${COLORS.ivory}; font: 400 13px Georgia, 'Times New Roman', serif; }
         .photo-name { fill: ${COLORS.darkMaroon}; font: 700 13px Georgia, 'Times New Roman', serif; letter-spacing: .35px; }
@@ -131,7 +127,6 @@ function createInvitationSvg({ groomName, brideName, weddingDate, weddingTime, v
       ${separator(260, 246)}
       <text x="${CONTENT_CENTER}" y="293" class="event">MUHURTHAM</text>
       <text x="${CONTENT_CENTER}" y="324" class="date">${escapeXml(weddingDate)}</text>
-      <text x="${CONTENT_CENTER}" y="350" class="time">${escapeXml(weddingTime)}</text>
       ${separator(369, 220)}
       <text x="${CONTENT_CENTER}" y="402" class="venue">${escapeXml(venueName.toUpperCase())}</text>
       <text x="${CONTENT_CENTER}" y="426" class="address">${escapeXml(venueAddress)}</text>
@@ -166,7 +161,6 @@ async function generate() {
     groomName: groom.name,
     brideName: bride.name,
     weddingDate,
-    weddingTime: `${weddingConfig.weddingDateTime.muhurthamTime} (${weddingConfig.weddingDateTime.muhurthamTelugu})`,
     venueName: weddingConfig.venue.name,
     venueAddress: weddingConfig.venue.address,
   });
@@ -179,6 +173,7 @@ async function generate() {
     .composite([
       { input: groomPhoto, left: PHOTOS.groom.left, top: PHOTOS.groom.top },
       { input: bridePhoto, left: PHOTOS.bride.left, top: PHOTOS.bride.top },
+      { input: muhurthamLineImage, left: 660, top: 330 },
     ])
     .png({ compressionLevel: 9, adaptiveFiltering: true })
     .toFile(outputPath);
