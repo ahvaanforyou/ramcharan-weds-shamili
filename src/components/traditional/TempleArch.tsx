@@ -65,7 +65,7 @@ export const TempleArch: React.FC<TempleArchProps> = ({
       </div>
 
       {/* Main Container with Ornate Border */}
-      <div className="relative border-2 border-[#C9A45C]/60 rounded-t-[48px] rounded-b-2xl p-6 md:p-8 bg-gradient-to-b from-[#FFFDF8]/90 via-[#FFF8E9]/95 to-[#F5EBD8]/90 shadow-lg backdrop-blur-sm">
+      <div className="relative border-2 border-[#C9A45C]/60 rounded-t-[48px] rounded-b-2xl p-6 md:p-8 bg-[#6D1429] text-[#FFF8E9] shadow-lg backdrop-blur-sm">
         {/* Inner subtle gold dotted frame */}
         <div className="absolute inset-2 border border-dashed border-[#C9A45C]/40 rounded-t-[40px] rounded-b-xl pointer-events-none" />
 

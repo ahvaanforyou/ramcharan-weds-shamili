@@ -35,11 +35,11 @@ export const WeddingHero: React.FC = () => {
             >
               <KalashIcon size={32} />
               <div>
-                <p className="font-telugu text-lg sm:text-xl font-bold text-[#8B1E2D] tracking-wide">
+                <p className="font-telugu text-lg sm:text-xl font-bold text-[#FFE5A3] tracking-wide">
                   {weddingConfig.shlokas.teluguGanesha}
                 </p>
                 {weddingConfig.shlokas.blessingTelugu?.trim() && (
-                  <p className="font-serif-royal text-xs text-[#9A7730] tracking-widest uppercase">
+                  <p className="font-serif-royal text-xs text-[#E3C98A] tracking-widest uppercase">
                     {weddingConfig.shlokas.blessingTelugu}
                   </p>
                 )}
@@ -54,10 +54,10 @@ export const WeddingHero: React.FC = () => {
               transition={{ delay: 0.2, duration: 0.6 }}
               className="space-y-1 mb-4"
             >
-              <p className="text-xs sm:text-sm font-medium uppercase tracking-widest text-[#8B1E2D]/80">
+              <p className="text-xs sm:text-sm font-medium uppercase tracking-widest text-[#FFF8E9]/80">
                 Together with our families
               </p>
-              <p className="font-serif-elegant italic text-base sm:text-lg text-[#6D1429]">
+              <p className="font-serif-elegant italic text-base sm:text-lg text-[#FFF8E9]">
                 We joyfully invite you to celebrate the wedding of
               </p>
             </motion.div>
@@ -80,20 +80,20 @@ export const WeddingHero: React.FC = () => {
               transition={{ delay: 0.35, duration: 0.7 }}
               className="my-2 sm:my-3"
             >
-              <h1 className="font-serif-royal text-3xl sm:text-5xl font-extrabold text-[#6D1429] tracking-wide drop-shadow-sm">
+              <h1 className="font-serif-royal text-3xl sm:text-5xl font-extrabold text-[#FFE5A3] tracking-wide drop-shadow-sm">
                 {weddingConfig.couple.groom.name}
               </h1>
 
               {/* weds emblem */}
               <div className="flex items-center justify-center space-x-3 my-2">
                 <span className="w-12 h-[1px] bg-[#C9A45C]" />
-                <span className="font-serif-elegant italic text-2xl sm:text-3xl font-semibold text-[#8B1E2D]">
+                <span className="font-serif-elegant italic text-2xl sm:text-3xl font-semibold text-[#E3C98A]">
                   weds
                 </span>
                 <span className="w-12 h-[1px] bg-[#C9A45C]" />
               </div>
 
-              <h1 className="font-serif-royal text-3xl sm:text-5xl font-extrabold text-[#6D1429] tracking-wide drop-shadow-sm">
+              <h1 className="font-serif-royal text-3xl sm:text-5xl font-extrabold text-[#FFE5A3] tracking-wide drop-shadow-sm">
                 {weddingConfig.couple.bride.name}
               </h1>
             </motion.div>
@@ -110,13 +110,13 @@ export const WeddingHero: React.FC = () => {
             >
               <div className="flex items-center space-x-2 text-[#E3C98A] font-serif-royal text-sm sm:text-base font-semibold tracking-wider">
                 <Calendar className="w-4 h-4" />
-                <span>12 December 2026</span>
+                <span>{weddingConfig.weddingDateTime.dateFormatted}</span>
               </div>
 
               <div className="flex items-center space-x-2 text-[#FFF8E9] text-xs sm:text-sm">
                 <Clock className="w-4 h-4 text-[#E3C98A]" />
                 <span className="font-medium">
-                  4:04 AM (తెల్లవారితే ఆదివారం)
+                  {weddingConfig.weddingDateTime.muhurthamTime} ({weddingConfig.weddingDateTime.muhurthamTelugu})
                 </span>
               </div>
 

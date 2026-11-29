@@ -130,7 +130,7 @@ export const WeddingFooter: React.FC = () => {
 
         {/* Date */}
         <p className="font-serif-royal text-sm text-[#8B1E2D] font-medium tracking-wider mt-2">
-          {weddingDateTime.dateFormatted} • {weddingConfig.venue.city}
+          {weddingDateTime.dateFormatted}, {weddingDateTime.muhurthamTime} ({weddingDateTime.muhurthamTelugu}) • {weddingConfig.venue.city}
         </p>
 
         <FloralDivider theme="maroon" className="my-8" />

@@ -54,7 +54,7 @@ export const CountdownSection: React.FC = () => {
 
   useEffect(() => {
     const calculateTime = () => {
-      const targetDate = new Date(weddingConfig.weddingDateTime.iso).getTime();
+      const targetDate = new Date(weddingConfig.weddingDateTime.countdownTargetIso).getTime();
       const now = new Date().getTime();
       const difference = targetDate - now;
 
@@ -344,7 +344,7 @@ export const CountdownSection: React.FC = () => {
           </div>
           <noscript>
             <p className="mt-4 font-serif-elegant text-[#FFF8E9]">
-              Wedding ceremony: {weddingConfig.weddingDateTime.dateFormatted} at {weddingConfig.weddingDateTime.muhurthamTime}.
+              Wedding ceremony: {weddingConfig.weddingDateTime.dateFormatted}, {weddingConfig.weddingDateTime.muhurthamTime} ({weddingConfig.weddingDateTime.muhurthamTelugu}).
             </p>
           </noscript>
           {hasMounted && !scratchLayerRemoved && (
@@ -424,7 +424,7 @@ export const CountdownSection: React.FC = () => {
         {/* Muhurtham Time Note */}
         <div className="mt-10 inline-flex items-center space-x-2 px-5 py-2 rounded-full bg-[#FFF8E9]/10 border border-[#C9A45C]/50 text-xs sm:text-sm text-[#E3C98A]">
           <span className="font-serif-royal font-medium">
-            Sumuhurtham: {weddingConfig.weddingDateTime.muhurthamTime} (Thula lagnam)
+            Muhurtham: {weddingConfig.weddingDateTime.dateFormatted}, {weddingConfig.weddingDateTime.muhurthamTime} ({weddingConfig.weddingDateTime.muhurthamTelugu})
           </span>
         </div>
       </div>

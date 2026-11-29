@@ -15,7 +15,7 @@ export const VenueSection: React.FC = () => {
   const getGoogleCalendarUrl = () => {
     const text = encodeURIComponent(`Wedding Ceremony: ${weddingConfig.couple.groom.name} & ${weddingConfig.couple.bride.name}`);
     const details = encodeURIComponent(
-      `Join us for the sacred wedding ceremony.\\nMuhurtham: ${weddingDateTime.muhurthamTime}\\nVenue: ${venue.name}\\n${venue.address}`
+      `Join us for the sacred wedding ceremony.\\nMuhurtham: ${weddingDateTime.dateFormatted}, ${weddingDateTime.muhurthamTime} (${weddingDateTime.muhurthamTelugu})\\nVenue: ${venue.name}\\n${venue.address}`
     );
     const location = encodeURIComponent(`${venue.name}, ${venue.address}`);
     // Format YYYYMMDDTHHmmssZ

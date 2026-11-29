@@ -59,7 +59,9 @@ export interface WeddingConfig {
     blessingEnglish?: string;
   };
   weddingDateTime: {
+    // Event datetime for calendar links; the countdown has a separate target.
     iso: string;
+    countdownTargetIso: string;
     dateFormatted: string;
     dayFormatted: string;
     muhurthamTime: string;
@@ -131,11 +133,12 @@ export const weddingConfig: WeddingConfig = {
       "With the loving blessings of our elders and the divine grace of Sri Venkateswara Swamy, we invite you to share our joy as we begin our sacred journey of togetherness.",
   },
   weddingDateTime: {
-    iso: "2026-12-13T04:04:00+05:30",
-    dateFormatted: "Sunday, December 13, 2026",
-    dayFormatted: "Sunday",
+    iso: "2026-12-12T04:04:00+05:30",
+    countdownTargetIso: "2026-12-13T04:04:00+05:30",
+    dateFormatted: "12th December 2026",
+    dayFormatted: "Saturday",
     muhurthamTime: "4:04 AM",
-    muhurthamTelugu: "శుభ ముహూర్తం : ఉదయం 4:04 నిమిషములకు",
+    muhurthamTelugu: "తెల్లవారితే ఆదివారం",
     teluguTithi: "",
     timezone: "Asia/Kolkata",
   },
@@ -166,8 +169,8 @@ export const weddingConfig: WeddingConfig = {
       id: "event-muhurtham",
       title: "Muhurtham",
       teluguTitle: "శుభ ముహూర్తం",
-      date: "13 December 2026",
-      time: "4:04 AM",
+      date: "12th December 2026",
+      time: "4:04 AM (\u0C24\u0C46\u0C32\u0C4D\u0C32\u0C35\u0C3E\u0C30\u0C3F\u0C24\u0C47 \u0C06\u0C26\u0C3F\u0C35\u0C3E\u0C30\u0C02)",
       venue: "CMR Function Hall",
       address: "Venkojipalem, Visakhapatnam, Andhra Pradesh",
       isMainEvent: true,
